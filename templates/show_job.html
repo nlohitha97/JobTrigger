@@ -1,0 +1,170 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Show All Jobs</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="show-job-page">
+
+    <div class="show-job-header">
+
+        <div>
+            <h1>Manage Posted Job Notifications</h1>
+
+            <p>
+                Admin panel to view, update and inspect all posted job notifications.
+            </p>
+        </div>
+
+        <a href="{% url 'signout' %}" class="show-logout">
+            Log out
+        </a>
+
+    </div>
+
+    <div class="show-job-container">
+
+        <div class="show-job-navigation">
+
+            <a href="{% url 'open_add_job' %}">
+                + Post New Job
+            </a>
+
+            {% comment %} <a href="{% url 'admin_home' %}">
+                Admin Dashboard
+            </a> {% endcomment %}
+
+        </div>
+
+        <div class="show-job-table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Job Title & Company</th>
+                        <th>Logo</th>
+                        <th>Role & Skills</th>
+                        <th>Location & Type</th>
+                        <th>Experience & Openings</th>
+                        <th>Salary Package</th>
+                        <th>Deadline & Status</th>
+                        <th>Operations</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for j in job %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ j.job_title }}</strong>
+                            <br>
+                            {{ j.company_name }}
+                        </td>
+
+                        <td>
+
+                            {% if j.company_logo %}
+
+                                <img src="{{ j.company_logo }}"
+                                     class="logo-thumb"
+                                     alt="{{ j.company_name }} logo">
+
+                            {% else %}
+
+                                No Logo
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ j.job_role }}
+                            <br>
+                            {{ j.required_skills }}
+                        </td>
+
+                        <td>
+                            {{ j.job_location }}
+                            <br>
+                            {{ j.get_employement_type_display }}
+                        </td>
+
+                        <td>
+                            {{ j.experienced_required }}
+                            <br>
+                            {{ j.no_of_openings }} Openings
+                        </td>
+
+                        <td>
+                            {{ j.salary }}
+                        </td>
+
+                        <td>
+                            {{ j.application_deadline|default:"Ongoing" }}
+                            <br>
+
+                            <span class="show-job-status">
+                                {{ j.get_job_status_display }}
+                            </span>
+                        </td>
+
+                        <td class="show-job-operations">
+
+                            <a href="{% url 'open_update_job' j.id %}">
+                                Update Job
+                            </a>
+
+                            <a href="{% url 'delete_job' j.id %}">
+                                Delete Job
+                            </a>
+
+                            <a href="{% url 'manage_job' j.id %}">
+                                View / Manage
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8">
+                            No jobs posted yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="show-job-footer">
+
+            <a href="{% url 'admin_home' %}">
+                Back to Admin Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

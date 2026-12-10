@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Job</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="delete-page">
+    <main class="delete-card">
+
+            <h2 style="color:#5B3A8A;">Delete Job Notification</h2>
+
+            <hr style="border:1px solid #D5C9EF;">
+
+            <p>Are you sure you want to delete this job?</p>
+
+            <h3>{{ job.job_title }}</h3>
+            <p>{{ job.company_name }}</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit"
+                style="background-color:#D9534F; color:white; padding:12px 25px; border:none; border-radius:5px; cursor:pointer;">
+                    Yes, Delete Job
+                </button>
+
+                <a href="{% url 'show_job' %}"
+                style="background-color:#8055B8; color:white; padding:12px 25px; text-decoration:none; border-radius:5px;">
+                    Cancel
+                </a>
+            </form>
+
+    </main>
+
+</body>
+</html>

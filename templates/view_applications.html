@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if job %}Applications for {{ job.job_title }}{% else %}Candidate Applications{% endif %} - JobTrigger</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="applications-admin-page">
+    <main class="applications-admin-container">
+        <header class="applications-admin-header">
+            <div>
+                <p class="applications-eyebrow">JOBTRIGGER ADMIN</p>
+                <h1>{% if job %}Applications for {{ job.job_title }}{% else %}Candidate Applications{% endif %}</h1>
+                <p>
+                    {% if job %}
+                        {{ job.company_name }} · {{ job.job_location }}
+                    {% else %}
+                        Review every candidate and application submitted across all posted jobs.
+                    {% endif %}
+                </p>
+            </div>
+            <nav class="applications-admin-actions" aria-label="Admin navigation">
+                <a href="{% url 'admin_home' %}" class="applications-back-link">Admin Dashboard</a>
+                <a href="{% url 'show_job' %}" class="applications-back-link">Manage Jobs</a>
+            </nav>
+        </header>
+
+        <section class="application-summary" aria-label="Application totals">
+            <article class="application-summary-card">
+                <span>Total applications</span>
+                <strong>{{ application_count }}</strong>
+            </article>
+            <article class="application-summary-card">
+                <span>Unique candidates</span>
+                <strong>{{ candidate_count }}</strong>
+            </article>
+            <article class="application-summary-card">
+                <span>Jobs with applications</span>
+                <strong>{{ job_count }}</strong>
+            </article>
+        </section>
+
+        <section class="applications-admin-list" aria-label="Submitted applications">
+            {% if applications %}
+                <div class="applications-admin-table-wrap">
+                    <table class="applications-admin-table">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Contact & account</th>
+                                <th>Job</th>
+                                <th>Qualifications</th>
+                                <th>Experience</th>
+                                <th>Cover letter</th>
+                                <th>Application</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for application in applications %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ application.full_name }}</strong>
+                                        <span class="application-secondary">Username: {{ application.customer.username }}</span>
+                                        <span class="application-secondary">Address: {{ application.customer.address|default:"Not provided" }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="mailto:{{ application.email }}">{{ application.email }}</a>
+                                        <span class="application-secondary">{{ application.mobile }}</span>
+                                        <span class="application-secondary">Account: {{ application.customer.email }}</span>
+                                    </td>
+                                    <td>
+                                        <strong>{{ application.job.job_title }}</strong>
+                                        <span class="application-secondary">{{ application.job.company_name }}</span>
+                                        <span class="application-secondary">{{ application.job.job_location }}</span>
+                                        <span class="application-secondary">{{ application.job.get_employement_type_display }}</span>
+                                    </td>
+                                    <td>{{ application.qualification }}</td>
+                                    <td>{{ application.experience|default:"Not provided" }}</td>
+                                    <td class="application-cover-letter">
+                                        {{ application.cover_letter|default:"Not provided"|linebreaksbr }}
+                                    </td>
+                                    <td>
+                                        <span class="application-status">{{ application.get_status_display }}</span>
+                                        <span class="application-secondary">{{ application.applied_at|date:"M j, Y · g:i A" }}</span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="applications-empty-state">
+                    <h2>No applications yet</h2>
+                    <p>{% if job %}There are no applications for this job yet.{% else %}No candidates have submitted applications yet.{% endif %}</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

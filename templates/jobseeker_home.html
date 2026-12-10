@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSeeker Dashboard</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <div class="nav-bar">
+
+        <div class="welcome">
+            <h2>Welcome {{ username }}!!!</h2>
+            <p>Explore live job alerts and track your career opportunities.</p>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'saved_jobs' %}">Saved Jobs</a>
+            <a href="{% url 'myapplications' %}">My Applications</a>
+            <a href="{% url 'signout' %}" class="logout">Logout</a>
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER SECTION -->
+
+    <div class="search-filter-card">
+
+        <h2>Search & Filter Job Notifications</h2>
+
+        <form action="{% url 'jobseeker_home' %}" method="GET">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="q">Search Title / Company</label>
+                    <input type="text" id="q" name="q"
+                           value="{{ q }}"
+                           placeholder="e.g. Python Developer, Google">
+                </div>
+
+                <div>
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location"
+                           value="{{ location }}"
+                           placeholder="e.g. Bangalore, Hyderabad">
+                </div>
+
+                <div>
+                    <label for="skills">Skills</label>
+                    <input type="text" id="skills" name="skills"
+                           value="{{ skills }}"
+                           placeholder="e.g. Python, Django">
+                </div>
+
+                <div>
+                    <label for="experience">Experience</label>
+                    <input type="text" id="experience" name="experience"
+                           value="{{ experience }}"
+                           placeholder="e.g. Fresher, 2 years">
+                </div>
+
+                <div>
+                    <label for="employeement-type">Employment Type</label>
+
+                    <select name="employeement_type" id="employeement-type">
+
+                        <option value="">All Types</option>
+
+                        <option value="FULL-TIME"
+                        {% if employeement_type == 'FULL-TIME' %}selected{% endif %}>
+                            Full-Time
+                        </option>
+
+                        <option value="PART-TIME"
+                        {% if employeement_type == 'PART-TIME' %}selected{% endif %}>
+                            Part-Time
+                        </option>
+
+                        <option value="INTERNSHIP"
+                        {% if employeement_type == 'INTERNSHIP' %}selected{% endif %}>
+                            Internship
+                        </option>
+
+                        <option value="CONTRACT"
+                        {% if employeement_type == 'CONTRACT' %}selected{% endif %}>
+                            Contract
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="filter-buttons">
+
+                    <button type="submit">Search Jobs</button>
+
+                    {% if q or location or skills or experience or employeement_type %}
+                        <a href="{% url 'jobseeker_home' %}">Clear Filters</a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- AVAILABLE JOBS TABLE -->
+
+    <div class="jobs-heading">
+        <h2>Available Job Notifications</h2>
+        <p>Explore job opportunities posted by companies.</p>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Job Title & Company</th>
+                    <th>Logo</th>
+                    <th>Role & Skills</th>
+                    <th>Location & Type</th>
+                    <th>Experience & Openings</th>
+                    <th>Salary Package</th>
+                    <th>Deadline & Status</th>
+                    <th>Operations</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for job_item in job %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ job_item.job_title }}</strong><br><br>
+                        {{ job_item.company_name }}
+                    </td>
+
+                    <td>
+                        {% if job_item.company_logo %}
+                            <img src="{{ job_item.company_logo }}"
+                                 class="logo-thumb"
+                                 alt="{{ job_item.company_name }} logo">
+                        {% else %}
+                            No Logo
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ job_item.job_role }}<br><br>
+                        {{ job_item.required_skills }}
+                    </td>
+
+                    <td>
+                        {{ job_item.job_location }}<br><br>
+                        {{ job_item.get_employement_type_display }}
+                    </td>
+
+                    <td>
+                        {{ job_item.experienced_required }}<br><br>
+                        {{ job_item.no_of_openings }} openings
+                    </td>
+
+                    <td>{{ job_item.salary }}</td>
+
+                    <td>
+                        {{ job_item.application_deadline|default:"Ongoing" }}<br><br>
+                        {{ job_item.get_job_status_display }}
+                    </td>
+                    <td>
+                        {% if job_item.job_status == 'ACTIVE' %}
+
+                            <a href="{% url 'job_detail' job_item.id %}" class="job-btn">View Job</a>
+
+                            <a href="{% url 'apply_job' job_item.id %}" class="job-btn">Apply Job</a>
+
+                            <form action="{% url 'save_job' job_item.id %}" method="POST">
+                                {% csrf_token %}
+
+                                <button type="submit" class="job-btn">
+                                    Save Job
+                                </button>
+
+                            </form>
+
+                        {% else %}
+                            Not Available
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8">No jobs available currently.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

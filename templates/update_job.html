@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Job Details</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="job-form-page">
+    <main class="job-form-card">
+            <h2 style="color:#5B3A8A;">Update Job Notification</h2>
+            <p style="color:#666;">Modify the job details below and save your changes.</p>
+            <hr style="border:1px solid #D5C9EF;">
+            <form action="{% url 'update_job' job.id %}" method="POST">
+                {% csrf_token %}
+                <table cellpadding="10" style="width:100%; text-align:left;">
+                    <tr>
+                        <td><label for="job_title">Job Title *</label></td>
+                        <td>
+                            <input type="text" id="job_title" name="job_title"
+                            value="{{ job.job_title }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="company_name">Company Name *</label></td>
+                        <td>
+                            <input type="text" id="company_name" name="company_name"
+                            value="{{ job.company_name }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="job_role">Job Role *</label></td>
+                        <td>
+                            <input type="text" id="job_role" name="job_role"
+                            value="{{ job.job_role }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="employement_type">Employment Type *</label></td>
+                        <td>
+                            <select id="employement_type" name="employement_type"
+                            style="width:100%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+
+                                <option value="FULL-TIME" {% if job.employement_type == 'FULL-TIME' %}selected{% endif %}>Full-Time</option>
+
+                                <option value="PART-TIME" {% if job.employement_type == 'PART-TIME' %}selected{% endif %}>Part-Time</option>
+
+                                <option value="INTERNSHIP" {% if job.employement_type == 'INTERNSHIP' %}selected{% endif %}>Internship</option>
+
+                                <option value="CONTRACT" {% if job.employement_type == 'CONTRACT' %}selected{% endif %}>Contract</option>
+
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="experienced_required">Experience Required *</label></td>
+                        <td>
+                            <input type="text" id="experienced_required"
+                            name="experienced_required"
+                            value="{{ job.experienced_required }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="job_location">Job Location *</label></td>
+                        <td>
+                            <input type="text" id="job_location" name="job_location"
+                            value="{{ job.job_location }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="salary">Salary / Package *</label></td>
+                        <td>
+                            <input type="text" id="salary" name="salary"
+                            value="{{ job.salary }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="no_of_openings">Number of Openings *</label></td>
+                        <td>
+                            <input type="number" id="no_of_openings"
+                            name="no_of_openings" min="1"
+                            value="{{ job.no_of_openings }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="application_deadline">Application Deadline *</label></td>
+                        <td>
+                            <input type="date" id="application_deadline"
+                            name="application_deadline"
+                            value="{{ job.application_deadline|date:'Y-m-d' }}"
+                            required
+                            style="width:100%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="job_status">Job Status</label></td>
+                        <td>
+                            <select id="job_status" name="job_status"
+                            style="width:100%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+
+                                <option value="ACTIVE" {% if job.job_status == 'ACTIVE' %}selected{% endif %}>Active</option>
+
+                                <option value="INACTIVE" {% if job.job_status == 'INACTIVE' %}selected{% endif %}>Inactive</option>
+
+                            </select>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="required_skills">Required Skills *</label></td>
+                        <td>
+                            <input type="text" id="required_skills"
+                            name="required_skills"
+                            value="{{ job.required_skills }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="apply_link">Apply Link *</label></td>
+                        <td>
+                            <input type="url" id="apply_link" name="apply_link"
+                            value="{{ job.apply_link }}" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="company_logo">Company Logo / Banner URL</label></td>
+                        <td>
+                            <input type="url" id="company_logo" name="company_logo"
+                            value="{{ job.company_logo }}"
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="job_description">Job Description *</label></td>
+                        <td>
+                            <textarea id="job_description" name="job_description"
+                            rows="5" required
+                            style="width:95%; padding:9px; border:1px solid #C5B5E5; border-radius:5px;">{{ job.job_description }}</textarea>
+                        </td>
+                    </tr>
+
+                </table>
+
+                <br>
+
+                <button type="submit"
+                style="background-color:#8055B8; color:white; padding:12px 30px; border:none; border-radius:5px; cursor:pointer;">
+                    Update Job Notification
+                </button>
+
+                <br><br>
+
+                <a href="{% url 'show_job' %}"
+                style="color:#5B3A8A; text-decoration:none;">
+                    Back to Manage Jobs
+                </a>
+
+                <br><br>
+
+                <a href="{% url 'admin_home' %}"
+                style="color:#5B3A8A; text-decoration:none;">
+                    Back to Admin Dashboard
+                </a>
+
+            </form>
+
+    </main>
+
+</body>
+</html>

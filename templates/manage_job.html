@@ -1,0 +1,397 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Job Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="manage-job-page">
+
+    <!-- HEADER -->
+
+    <div class="manage-header">
+
+        <div>
+            <h2>JOBTRIGGER</h2>
+            <h1>Company Job Management</h1>
+
+            <p>
+                Manage and monitor all job notifications for {{ company_name }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="manage-container">
+
+        <!-- COMPANY INFORMATION -->
+
+        <div class="manage-section">
+
+            <h2>Company: {{ company_name }}</h2>
+
+            <p>
+                Manage all job opportunities posted by this company.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="manage-section">
+
+            <h2>Company Overview</h2>
+
+            <div class="manage-stats">
+
+                <div class="manage-stat-box">
+                    <h2>{{ total_jobs }}</h2>
+                    <p>Total Jobs</p>
+                </div>
+
+                <div class="manage-stat-box">
+                    <h2 class="stat-active">{{ active_jobs }}</h2>
+                    <p>Active Jobs</p>
+                </div>
+
+                <div class="manage-stat-box">
+                    <h2 class="stat-inactive">{{ inactive_jobs }}</h2>
+                    <p>Inactive Jobs</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="manage-section">
+
+            <h2>Quick Actions</h2>
+
+            <div class="manage-quick-actions">
+
+                <a href="{% url 'open_add_job' %}">
+                    + Post New Job
+                </a>
+
+                <a href="{% url 'admin_home' %}">
+                    Admin Dashboard
+                </a>
+
+                <a href="{% url 'signout' %}">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- JOB HEALTH MONITOR -->
+
+        <div class="manage-section">
+
+            <h2>Job Monitor</h2>
+
+            {% if expiring_jobs %}
+
+                {% for item in expiring_jobs %}
+
+                    <div class="manage-alert">
+
+                        <strong>{{ item.job.job_title }}</strong>
+
+                        -
+
+                        {% if item.days_left == 0 %}
+
+                            Application deadline is today!
+
+                        {% else %}
+
+                            Application deadline in
+                            {{ item.days_left }} day(s).
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    No active jobs are expiring within the next 3 days.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- FILTER JOBS -->
+
+        <div class="manage-section">
+
+            <h2>Filter Jobs</h2>
+
+            <form method="GET">
+
+                <div class="manage-filter-grid">
+
+                    <div>
+                        <label>Search Job Title</label>
+
+                        <input type="text"
+                               name="search"
+                               placeholder="Python Developer"
+                               value="{{ search }}">
+                    </div>
+
+
+                    <div>
+                        <label>Location</label>
+
+                        <input type="text"
+                               name="location"
+                               placeholder="Bangalore"
+                               value="{{ location }}">
+                    </div>
+
+
+                    <div>
+                        <label>Employment Type</label>
+
+                        <select name="employment">
+
+                            <option value="">All Types</option>
+
+                            <option value="FULL-TIME"
+                                {% if employment == 'FULL-TIME' %}selected{% endif %}>
+                                Full-Time
+                            </option>
+
+                            <option value="PART-TIME"
+                                {% if employment == 'PART-TIME' %}selected{% endif %}>
+                                Part-Time
+                            </option>
+
+                            <option value="INTERNSHIP"
+                                {% if employment == 'INTERNSHIP' %}selected{% endif %}>
+                                Internship
+                            </option>
+
+                            <option value="CONTRACT"
+                                {% if employment == 'CONTRACT' %}selected{% endif %}>
+                                Contract
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div>
+                        <label>Experience</label>
+
+                        <input type="text"
+                               name="experience"
+                               placeholder="Fresher or 0-2 years"
+                               value="{{ experience }}">
+                    </div>
+
+
+                    <div>
+                        <label>Job Status</label>
+
+                        <select name="status">
+
+                            <option value="">All Status</option>
+
+                            <option value="ACTIVE"
+                                {% if status == 'ACTIVE' %}selected{% endif %}>
+                                Active
+                            </option>
+
+                            <option value="INACTIVE"
+                                {% if status == 'INACTIVE' %}selected{% endif %}>
+                                Inactive
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="manage-filter-actions">
+
+                    <button type="submit">
+                        Apply Filters
+                    </button>
+
+                    <a href="{% url 'manage_job' request.resolver_match.kwargs.job_id %}">
+                        Clear Filters
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- AVAILABLE JOBS -->
+
+        <div class="manage-section">
+
+            <h2>Available Jobs</h2>
+
+            <p>
+                {{ jobs|length }} job(s) matching your filters
+            </p>
+
+            {% for j in jobs %}
+
+                <div class="manage-job-card">
+
+                    <h3>{{ j.job_title }}</h3>
+
+                    <p>
+                        <strong>Company:</strong>
+                        {{ j.company_name }}
+                    </p>
+
+                    <p>
+                        <strong>Role:</strong>
+                        {{ j.job_role }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ j.job_location }}
+                    </p>
+
+                    <p>
+                        <strong>Employment:</strong>
+                        {{ j.get_employement_type_display }}
+                    </p>
+
+                    <p>
+                        <strong>Experience:</strong>
+                        {{ j.experienced_required }}
+                    </p>
+
+                    <p>
+                        <strong>Salary:</strong>
+                        {{ j.salary }}
+                    </p>
+
+                    <p>
+                        <strong>Openings:</strong>
+                        {{ j.no_of_openings }}
+                    </p>
+
+                    <p>
+                        <strong>Skills:</strong>
+                        {{ j.required_skills }}
+                    </p>
+
+                    <p>
+                        <strong>Deadline:</strong>
+                        {{ j.application_deadline }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {% if j.job_status == 'ACTIVE' %}
+
+                            <span class="manage-active">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="manage-inactive">
+                                Inactive
+                            </span>
+
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ j.job_description }}
+                    </p>
+
+
+                    <div class="manage-job-actions">
+
+                        <a href="{% url 'open_update_job' j.id %}">
+                            Update Job
+                        </a>
+
+                        <a href="{% url 'delete_job' j.id %}"
+                           class="manage-delete">
+                            Delete Job
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>
+                    No jobs found for the selected filters.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- BOTTOM NAVIGATION -->
+
+        <div class="manage-section">
+
+            <div class="manage-quick-actions">
+
+                <a href="{% url 'open_add_job' %}">
+                    Add Another Job
+                </a>
+
+                <a href="{% url 'admin_home' %}">
+                    Back to Admin Dashboard
+                </a>
+
+                <a href="{% url 'signout' %}">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="manage-footer">
+        <p>JobTrigger | Company Job Management Portal</p>
+    </div>
+
+</body>
+</html>

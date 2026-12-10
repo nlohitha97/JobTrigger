@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Application</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="view-application-page">
+    <div class="view-application-container">
+        <h1>Application Details</h1>
+        <div class="application-details">
+            <p><strong>Job Title:</strong> {{ application.job.job_title }}</p>
+            <p><strong>Company Name:</strong> {{ application.job.company_name }}</p>
+            <p><strong>Qualification:</strong> {{ application.qualification }}</p>
+            <p><strong>Experience:</strong> {{ application.experience }}</p>
+            <p><strong>Applied Date:</strong> {{ application.applied_at }}</p>
+            <p><strong>Status:</strong> {{ application.get_status_display }}</p>
+        </div>
+        <a href="{% url 'my_applications' %}" class="back-button">Back to My Applications</a>
+    </div>
+</body>
+</html>

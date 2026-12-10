@@ -1,0 +1,60 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - JobTrigger</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="admin-home-page">
+
+    <header class="admin-header">
+        <div>
+            <h2>JOBTRIGGER</h2>
+            <p>Administration Portal</p>
+        </div>
+        <a href="{% url 'signout' %}" class="admin-logout">Log out</a>
+    </header>
+
+    <main class="admin-container">
+        <section class="admin-welcome">
+            <h1>Hiring Dashboard</h1>
+            <p>Welcome <strong>{{ username }}</strong>! Manage hiring drives, job notifications and applications.</p>
+        </section>
+
+        <section class="admin-dashboard-cards" aria-label="Dashboard actions">
+            <article class="admin-card">
+                <div class="admin-card-icon" aria-hidden="true">+</div>
+                <h3>Add New Job</h3>
+                <p>Create and publish new job notifications for job seekers.</p>
+                <a href="{% url 'open_add_job' %}">Add Job</a>
+            </article>
+
+            <article class="admin-card">
+                <div class="admin-card-icon" aria-hidden="true">&#9776;</div>
+                <h3>Show All Jobs</h3>
+                <p>View, update and delete all posted job notifications.</p>
+                <a href="{% url 'show_job' %}">View Jobs</a>
+            </article>
+
+            <article class="admin-card">
+                <div class="admin-card-icon" aria-hidden="true">&#128101;</div>
+                <h3>Candidate Applications</h3>
+                <p>Review candidate details and submitted applications.</p>
+                <a href="{% url 'view_applications' %}">View Applications</a>
+            </article>
+        </section>
+
+        <footer class="admin-footer">
+            <p>JobTrigger | Admin Dashboard</p>
+        </footer>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="applications-page">
+    <div class="applications-heading">
+        <h1>My Applications</h1>
+        <p>Track the progress of every job you have applied for.</p>
+    </div>
+
+    <div class="table-container">
+    <table class="applications-table">
+        <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Job Title</th>
+            <th>Qualification</th>
+            <th>Experience</th>
+            <th>Applied Date</th>
+            <th>Application Status</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        {% for application in applications %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ application.job.job_title }}</td>
+            <td>{{ application.qualification }}</td>
+            <td>{{ application.experience }}</td>
+            <td>{{ application.applied_at }}</td>
+            <td>{{ application.get_status_display }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="6">You haven't applied for any jobs yet.</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+</body>
+</html>
